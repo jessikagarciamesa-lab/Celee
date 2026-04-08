@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prefijos y Sufijos en Ciencias Políticas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --azul-oscuro: #0d1b2a;
+    --azul-medio: #1b3a5c;
+    --azul-claro: #2e6da4;
+    --dorado: #e8b84b;
+    --dorado-claro: #f5d98b;
+    --crema: #fdf6e3;
+    --verde: #3a7d44;
+    --rojo: #c0392b;
+    --gris-suave: #f0f4f8;
+    --blanco: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--azul-oscuro);
+    color: var(--azul-oscuro);
+    min-height: 100vh;
+  }
+
+  /* ===== PORTADA ===== */
+  .portada {
+    background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 60%, #1e4d8c 100%);
+    color: white;
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .portada::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(232,184,75,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(46,109,164,0.3) 0%, transparent 50%);
+  }
+  .portada-badge {
+    display: inline-block;
+    background: var(--dorado);
+    color: var(--azul-oscuro);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .portada h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .portada h1 span { color: var(--dorado); }
+  .portada-sub {
+    font-size: 16px;
+    opacity: 0.8;
+    margin-bottom: 30px;
+    position: relative;
+  }
+  .portada-meta {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .meta-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 12px 20px;
+    text-align: center;
+  }
+  .meta-item .icon { font-size: 24px; margin-bottom: 4px; }
+  .meta-item .label { font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; }
+  .meta-item .value { font-size: 14px; font-weight: 600; }
+
+  /* ===== NAVEGACIÓN ===== */
+  .nav-tiempo {
+    background: var(--dorado);
+    padding: 16px 30px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .nav-btn {
+    background: rgba(255,255,255,0.3);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--azul-oscuro);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { background: white; transform: translateY(-1px); }
+  .nav-btn.activo { background: var(--azul-oscuro); color: white; }
+
+  /* ===== MAIN CONTENT ===== */
+  .contenido {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* ===== TARJETA BASE ===== */
+  .tarjeta {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  }
+  .tarjeta-header {
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .tarjeta-header .num {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    background: var(--azul-oscuro);
+    color: var(--dorado);
+  }
+  .tarjeta-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    flex: 1;
+  }
+  .tiempo-tag {
+    background: var(--dorado-claro);
+    color: var(--azul-oscuro);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .tarjeta-body { padding: 0 28px 28px; }
+
+  /* ===== SECTION COLORS ===== */
+  .s1 .tarjeta-header { background: #e8f0fb; }
+  .s2 .tarjeta-header { background: #e8f5ec; }
+  .s3 .tarjeta-header { background: #fef3e2; }
+  .s4 .tarjeta-header { background: #fdecea; }
+  .s5 .tarjeta-header { background: #f0eafd; }
+
+  /* ===== OBJETIVO / INTRO BOX ===== */
+  .intro-box {
+    background: var(--gris-suave);
+    border-left: 5px solid var(--azul-claro);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .intro-box strong { color: var(--azul-claro); }
+
+  /* ===== ANCLAJE VISUAL ===== */
+  .anclaje {
+    background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+    border-radius: 16px;
+    padding: 24px;
+    color: white;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .anclaje .titulo-anclaje {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .anclaje .concepto {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--dorado);
+    margin-bottom: 6px;
+  }
+  .anclaje .definicion {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+
+  /* ===== DIAGRAMA MORFOLÓGICO ===== */
+  .diagrama-morfo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .morfo-parte {
+    padding: 14px 20px;
+    text-align: center;
+    border-radius: 10px;
+    min-width: 100px;
+  }
+  .morfo-parte .etiqueta {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .morfo-parte .texto {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 900;
+  }
+  .morfo-flecha {
+    font-size: 24px;
+    color: var(--azul-claro);
+    padding: 0 8px;
+  }
+  .mp-prefijo { background: #dbeafe; color: #1e3a8a; }
+  .mp-raiz { background: var(--azul-oscuro); color: var(--dorado); }
+  .mp-sufijo { background: #dcfce7; color: #14532d; }
+  .mp-resultado {
+    background: var(--dorado);
+    color: var(--azul-oscuro);
+    font-size: 13px !important;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 8px;
+    margin-top: 4px;
+  }
+
+  /* ===== GRID DE TARJETAS POLÍTICAS ===== */
+  .grid-politica {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .card-politica {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .card-politica:hover { transform: translateY(-3px); border-color: var(--dorado); }
+  .card-politica .cp-header {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cp-icono { font-size: 28px; }
+  .cp-prefijo-badge {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 900;
+    background: rgba(255,255,255,0.25);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .cp-titulo { font-weight: 700; font-size: 16px; color: white; }
+  .card-politica .cp-body {
+    background: white;
+    padding: 14px 16px;
+  }
+  .cp-significado {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .cp-ejemplo {
+    font-size: 14px;
+    color: var(--azul-oscuro);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .cp-def {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+  }
+
+  /* Colors for cards */
+  .cp-anti .cp-header { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .cp-des .cp-header { background: linear-gradient(135deg, #2c3e50, #34495e); }
+  .cp-neo .cp-header { background: linear-gradient(135deg, #1b6ca8, #2e86c1); }
+  .cp-multi .cp-header { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+  .cp-ultra .cp-header { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+  .cp-pro .cp-header { background: linear-gradient(135deg, #d35400, #e67e22); }
+
+  /* ===== EJERCICIO PASO A PASO ===== */
+  .paso {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding: 18px;
+    background: var(--gris-suave);
+    border-radius: 14px;
+  }
+  .paso-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--azul-oscuro);
+    color: var(--dorado);
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .paso-contenido h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--azul-oscuro);
+  }
+  .paso-contenido p { font-size: 14px; color: #444; line-height: 1.6; }
+  .paso-contenido .ejemplo-bloque {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    border-left: 3px solid var(--dorado);
+    font-size: 14px;
+  }
+
+  /* ===== TABLA SUFIJOS ===== */
+  .tabla-suf {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    margin: 16px 0;
+  }
+  .tabla-suf thead tr th {
+    background: var(--azul-oscuro);
+    color: var(--dorado);
+    padding: 12px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .tabla-suf thead tr th:first-child { border-radius: 10px 0 0 10px; }
+  .tabla-suf thead tr th:last-child { border-radius: 0 10px 10px 0; }
+  .tabla-suf tbody tr { background: var(--gris-suave); transition: background 0.2s; }
+  .tabla-suf tbody tr:hover { background: #dbeafe; }
+  .tabla-suf tbody tr td {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .tabla-suf tbody tr td:first-child {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 17px;
+    color: var(--azul-claro);
+    border-radius: 10px 0 0 10px;
+  }
+  .tabla-suf tbody tr td:last-child { border-radius: 0 10px 10px 0; }
+  .tag-suf {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #e8f0fb;
+    color: var(--azul-claro);
+  }
+
+  /* ===== ACTIVIDAD VISUAL ===== */
+  .actividad-container {
+    background: var(--crema);
+    border-radius: 16px;
+    padding: 24px;
+    border: 2px dashed var(--dorado);
+    margin: 16px 0;
+  }
+  .actividad-titulo {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    margin-bottom: 4px;
+  }
+  .actividad-instruccion {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+  .palabras-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .palabra-chip {
+    background: var(--azul-oscuro);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    border: 2px solid transparent;
+  }
+  .palabra-chip:hover { background: var(--azul-claro); transform: scale(1.05); }
+  .palabra-chip.seleccionada { background: var(--dorado); color: var(--azul-oscuro); border-color: var(--azul-oscuro); }
+
+  .analisis-box {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    min-height: 80px;
+    border: 2px solid #eee;
+    transition: border-color 0.3s;
+  }
+  .analisis-box.activo { border-color: var(--dorado); }
+  .analisis-resultado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .parte-chip {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .parte-prefijo { background: #dbeafe; color: #1e3a8a; }
+  .parte-raiz2 { background: #fef9c3; color: #713f12; }
+  .parte-sufijo2 { background: #dcfce7; color: #14532d; }
+  .parte-significado { background: var(--dorado-claro); color: var(--azul-oscuro); font-size: 13px; }
+  .mas-signo { color: #999; font-size: 18px; }
+
+  /* ===== EVALUACION ===== */
+  .eval-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  @media (max-width: 600px) { .eval-grid { grid-template-columns: 1fr; } }
+  .eval-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    border: 2px solid #eee;
+  }
+  .eval-card .pregunta {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--azul-oscuro);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .eval-opciones { display: flex; flex-direction: column; gap: 8px; }
+  .eval-opcion {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--gris-suave);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .eval-opcion:hover { background: #dbeafe; border-color: var(--azul-claro); }
+  .eval-opcion.correcta { background: #dcfce7; border-color: var(--verde); color: var(--verde); font-weight: 700; }
+  .eval-opcion.incorrecta { background: #fdecea; border-color: var(--rojo); color: var(--rojo); }
+
+  /* ===== CIERRE ===== */
+  .cierre-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .cierre-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-bottom: 4px solid var(--dorado);
+  }
+  .cierre-card .ci-icon { font-size: 32px; margin-bottom: 10px; }
+  .cierre-card .ci-titulo { font-weight: 700; font-size: 14px; color: var(--azul-oscuro); margin-bottom: 6px; }
+  .cierre-card .ci-texto { font-size: 12px; color: #666; line-height: 1.5; }
+
+  /* ===== BARRA DE PROGRESO ===== */
+  .progress-bar-container {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    height: 6px;
+    margin: 20px 40px 10px;
+    position: relative;
+  }
+  .progress-bar {
+    background: var(--dorado);
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+  }
+  .progress-label {
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ===== TOOLTIP DE AYUDA ===== */
+  .tip-box {
+    background: linear-gradient(135deg, #fef3e2, #fde8b5);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tip-icon { font-size: 22px; flex-shrink: 0; }
+  .tip-texto { font-size: 13px; color: #5c3d00; line-height: 1.6; }
+  .tip-texto strong { color: var(--azul-oscuro); }
+
+  /* ===== SEPARADOR ===== */
+  .sep {
+    height: 3px;
+    background: linear-gradient(90deg, var(--dorado), transparent);
+    border-radius: 2px;
+    margin: 20px 0;
+  }
+
+  /* ===== MAPA CONCEPTUAL ===== */
+  .mapa-wrapper {
+    overflow-x: auto;
+    padding: 10px 0;
+  }
+  .mapa-svg { display: block; margin: 0 auto; min-width: 500px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .portada { padding: 40px 20px 35px; }
+    .tarjeta-body { padding: 0 16px 20px; }
+    .tarjeta-header { padding: 18px 16px; }
+    .diagrama-morfo { flex-direction: column; gap: 6px; }
+    .morfo-flecha { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="portada-badge">📚 Material de Asesoría — Lectura y Escritura</div>
+  <h1>Prefijos y Sufijos<br><span>en Ciencias Políticas</span></h1>
+  <p class="portada-sub">Una sesión visual, paso a paso, con ejemplos del mundo político</p>
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progreso" style="width: 0%"></div>
+  </div>
+  <div class="progress-label">Tu avance en la sesión de hoy</div>
+  <div class="portada-meta" style="margin-top:20px">
+    <div class="meta-item">
+      <div class="icon">⏱️</div>
+      <div class="label">Duración</div>
+      <div class="value">60 minutos</div>
+    </div>
+    <div class="meta-item">
+      <div class="icon">🎯</div>
+      <div class="label">Bloques</div>
+      <div class="value">5 actividades</div>
+    </div>
+    <div class="meta-item">
+      <div class="icon">🏛️</div>
+      <div class="label">Área</div>
+      <div class="value">Ciencias Políticas</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVEGACIÓN -->
+<div class="nav-tiempo">
+  <button class="nav-btn activo" onclick="irA('s1')">🔍 1. Activar (10 min)</button>
+  <button class="nav-btn" onclick="irA('s2')">🌳 2. El árbol (15 min)</button>
+  <button class="nav-btn" onclick="irA('s3')">🔬 3. Analizar (15 min)</button>
+  <button class="nav-btn" onclick="irA('s4')">✍️ 4. Crear (10 min)</button>
+  <button class="nav-btn" onclick="irA('s5')">✅ 5. Cierre (10 min)</button>
+</div>
+
+<div class="contenido">
+
+  <!-- BLOQUE 1: ACTIVAR -->
+  <div class="tarjeta s1" id="s1">
+    <div class="tarjeta-header">
+      <div class="num">1</div>
+      <h2>🔍 Activar conocimiento previo</h2>
+      <div class="tiempo-tag">⏱ 10 min</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="intro-box">
+        <strong>¿Para qué sirve esto?</strong> Las palabras en ciencias políticas parecen largas y difíciles, pero tienen partes que ya conocemos. Hoy vamos a <strong>descomponer las palabras</strong> como si fueran piezas de LEGO. Si entiendes las piezas, entiendes la palabra completa.
+      </div>
+
+      <div class="anclaje">
+        <div class="titulo-anclaje">💡 Idea central de hoy</div>
+        <div class="concepto">Prefijo + Raíz + Sufijo = Palabra con significado</div>
+        <div class="definicion">Cada parte de la palabra te da una pista sobre su significado político</div>
+      </div>
+
+      <!-- DIAGRAMA VISUAL -->
+      <h3 style="font-family:'Fraunces',serif; margin-bottom:14px; color:var(--azul-oscuro);">¿Cómo funciona? Mira este ejemplo:</h3>
+
+      <div class="diagrama-morfo">
+        <div class="morfo-parte mp-prefijo">
+          <div class="etiqueta">Prefijo</div>
+          <div class="texto">ANTI-</div>
+          <div style="font-size:12px; margin-top:4px; color:#1e3a8a">"Contra, opuesto"</div>
+        </div>
+        <div class="morfo-flecha">➕</div>
+        <div class="morfo-parte mp-raiz">
+          <div class="etiqueta" style="color:rgba(255,255,255,0.7)">Raíz</div>
+          <div class="texto">DEMOCRÁT</div>
+          <div style="font-size:12px; margin-top:4px; color:rgba(255,255,255,0.7)">"Demos = pueblo"</div>
+        </div>
+        <div class="morfo-flecha">➕</div>
+        <div class="morfo-parte mp-sufijo">
+          <div class="etiqueta">Sufijo</div>
+          <div class="texto">-ICO</div>
+          <div style="font-size:12px; margin-top:4px; color:#14532d">"relativo a"</div>
+        </div>
+        <div class="morfo-flecha">➜</div>
+        <div class="morfo-parte" style="text-align:center; min-width:120px">
+          <div class="mp-resultado">✅ ANTIDEMOCRÁTICO<br><small>"Contrario al gobierno del pueblo"</small></div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-icon">💬</div>
+        <div class="tip-texto"><strong>Para el asesor/a:</strong> Pregunta al estudiante si ha leído palabras como estas en sus textos de clase. Escríbalas en papel si lo prefiere. La idea es que él relacione esto con algo que ya conoce de sus lecturas.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2: EL ÁRBOL POLÍTICO -->
+  <div class="tarjeta s2" id="s2">
+    <div class="tarjeta-header">
+      <div class="num">2</div>
+      <h2>🌳 El árbol de palabras políticas</h2>
+      <div class="tiempo-tag">⏱ 15 min</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="intro-box">
+        <strong>Objetivo:</strong> Conocer los prefijos más importantes que aparecen en textos de Ciencias Políticas, con un ejemplo real de cada uno.
+      </div>
+
+      <div class="grid-politica">
+
+        <div class="card-politica cp-anti">
+          <div class="cp-header">
+            <div class="cp-icono">🚫</div>
+            <div>
+              <div class="cp-prefijo-badge">ANTI-</div>
+              <div class="cp-titulo">Contrario a</div>
+            </div>
+          </div>
+          <div class="cp-body">
+            <div class="cp-significado">Ejemplo político</div>
+            <div class="cp-ejemplo">Anticorrupción</div>
+            <div class="cp-def">Movimiento o política que lucha <em>en contra</em> de la corrupción en el Estado.</div>
+          </div>
+        </div>
+
+        <div class="card-politica cp-des">
+          <div class="cp-header">
+            <div class="cp-icono">⚖️</div>
+            <div>
+              <div class="cp-prefijo-badge">DES-</div>
+              <div class="cp-titulo">Negación / inversión</div>
+            </div>
+          </div>
+          <div class="cp-body">
+            <div class="cp-significado">Ejemplo político</div>
+            <div class="cp-ejemplo">Descentralización</div>
+            <div class="cp-def">Proceso de <em>quitar</em> el poder del centro para dárselo a las regiones.</div>
+          </div>
+        </div>
+
+        <div class="card-politica cp-neo">
+          <div class="cp-header">
+            <div class="cp-icono">✨</div>
+            <div>
+              <div class="cp-prefijo-badge">NEO-</div>
+              <div class="cp-titulo">Nuevo / versión moderna</div>
+            </div>
+          </div>
+          <div class="cp-body">
+            <div class="cp-significado">Ejemplo político</div>
+            <div class="cp-ejemplo">Neoliberalismo</div>
+            <div class="cp-def">La versión <em>nueva o renovada</em> del liberalismo económico clásico.</div>
+          </div>
+        </div>
+
+        <div class="card-politica cp-multi">
+          <div class="cp-header">
+            <div class="cp-icono">🌐</div>
+            <div>
+              <div class="cp-prefijo-badge">MULTI-</div>
+              <div class="cp-titulo">Muchos / varios</div>
+            </div>
+          </div>
+          <div class="cp-body">
+            <div class="cp-significado">Ejemplo político</div>
+            <div class="cp-ejemplo">Multilateralismo</div>
+            <div class="cp-def">Política internacional donde <em>muchos</em> países participan en conjunto.</div>
+          </div>
+        </div>
+
+        <div class="card-politica cp-ultra">
+          <div class="cp-header">
+            <div class="cp-icono">📢</div>
+            <div>
+              <div class="cp-prefijo-badge">ULTRA-</div>
+              <div class="cp-titulo">Extremo / más allá</div>
+            </div>
+          </div>
+          <div class="cp-body">
+            <div class="cp-significado">Ejemplo político</div>
+            <div class="cp-ejemplo">Ultraderecha</div>
+            <div class="cp-def">Posición política <em>en el extremo</em> de la derecha del espectro ideológico.</div>
+          </div>
+        </div>
+
+        <div class="card-politica cp-pro">
+          <div class="cp-header">
+            <div class="cp-icono">🙌</div>
+            <div>
+              <div class="cp-prefijo-badge">PRO-</div>
+              <div class="cp-titulo">A favor de / delante</div>
+            </div>
+          </div>
+          <div class="cp-body">
+            <div class="cp-significado">Ejemplo político</div>
+            <div class="cp-ejemplo">Proestatal</div>
+            <div class="cp-def">Tendencia ideológica <em>a favor</em> de la intervención del Estado.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TABLA SUFIJOS -->
+      <div class="sep"></div>
+      <h3 style="font-family:'Fraunces',serif; margin-bottom:14px; color:var(--azul-oscuro);">Los sufijos más comunes en Ciencias Políticas:</h3>
+
+      <table class="tabla-suf">
+        <thead>
+          <tr>
+            <th>Sufijo</th>
+            <th>Significado</th>
+            <th>Ejemplo político</th>
+            <th>Lo que quiere decir</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>-ismo</td>
+            <td><span class="tag-suf">movimiento / doctrina</span></td>
+            <td>Socialismo</td>
+            <td>La doctrina política que defiende la propiedad colectiva</td>
+          </tr>
+          <tr>
+            <td>-ista</td>
+            <td><span class="tag-suf">seguidor / agente</span></td>
+            <td>Marxista</td>
+            <td>Quien sigue o estudia las ideas de Marx</td>
+          </tr>
+          <tr>
+            <td>-ción</td>
+            <td><span class="tag-suf">acción / proceso</span></td>
+            <td>Democratización</td>
+            <td>El proceso de volver algo democrático</td>
+          </tr>
+          <tr>
+            <td>-dad</td>
+            <td><span class="tag-suf">cualidad / estado</span></td>
+            <td>Soberanía → Soberanidad</td>
+            <td>La cualidad de ser soberano (independiente)</td>
+          </tr>
+          <tr>
+            <td>-al</td>
+            <td><span class="tag-suf">relativo a</span></td>
+            <td>Constitucional</td>
+            <td>Lo que está relacionado con la Constitución</td>
+          </tr>
+          <tr>
+            <td>-dor/a</td>
+            <td><span class="tag-suf">quien hace algo</span></td>
+            <td>Legislador</td>
+            <td>La persona que hace leyes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-texto"><strong>Para el asesor/a:</strong> Pida al estudiante que señale con el dedo cada parte de la palabra en la tabla. Puede poner una hoja encima de los ejemplos y que los descubra uno a uno si prefiere procesar la información a su ritmo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3: ANALIZAR -->
+  <div class="tarjeta s3" id="s3">
+    <div class="tarjeta-header">
+      <div class="num">3</div>
+      <h2>🔬 Practicamos juntos: Descomponer palabras</h2>
+      <div class="tiempo-tag">⏱ 15 min</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="intro-box">
+        <strong>Instrucción:</strong> Haz clic en una palabra política para ver cómo se descompone en sus partes. Intenta adivinar el significado antes de verlo.
+      </div>
+
+      <div class="actividad-container">
+        <div class="actividad-titulo">🖱️ Selecciona una palabra para analizarla</div>
+        <div class="actividad-instruccion">Elige una palabra del banco. Observa cómo se divide y qué significa cada parte.</div>
+
+        <div class="palabras-grid" id="bancoWords">
+          <div class="palabra-chip" onclick="analizarPalabra('anticonstitucional')">Anticonstitucional</div>
+          <div class="palabra-chip" onclick="analizarPalabra('descentralizacion')">Descentralización</div>
+          <div class="palabra-chip" onclick="analizarPalabra('neoliberalismo')">Neoliberalismo</div>
+          <div class="palabra-chip" onclick="analizarPalabra('multilateralismo')">Multilateralismo</div>
+          <div class="palabra-chip" onclick="analizarPalabra('democratizacion')">Democratización</div>
+          <div class="palabra-chip" onclick="analizarPalabra('legislador')">Legislador</div>
+        </div>
+
+        <div class="analisis-box" id="analisisBox">
+          <p style="color:#aaa; font-size:14px; text-align:center; padding:16px 0;">👆 Selecciona una palabra arriba para ver su análisis...</p>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- EJERCICIO PASO A PASO -->
+      <h3 style="font-family:'Fraunces',serif; margin-bottom:16px; color:var(--azul-oscuro);">📋 Modelo para analizar cualquier palabra:</h3>
+
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <div class="paso-contenido">
+          <h4>Identifica si tiene prefijo al inicio</h4>
+          <p>Los prefijos más comunes en política: anti-, des-, neo-, multi-, ultra-, pro-, re-, co-, sub-, trans-</p>
+          <div class="ejemplo-bloque">🔍 "Anticorrupción" → empieza con <strong>anti-</strong> (contrario)</div>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <div class="paso-contenido">
+          <h4>Encuentra la raíz (la parte central)</h4>
+          <p>La raíz suele ser la palabra base que ya conoces, aunque a veces en latín o griego.</p>
+          <div class="ejemplo-bloque">🔍 "Anticorrupción" → raíz = <strong>corrup</strong> (del latín: dañar, pudrir)</div>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <div class="paso-contenido">
+          <h4>Busca el sufijo al final</h4>
+          <p>Los sufijos más comunes en política: -ismo, -ista, -ción, -al, -dor, -dad, -nte</p>
+          <div class="ejemplo-bloque">🔍 "Anticorrupción" → sufijo = <strong>-ción</strong> (acción, proceso)</div>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">4</div>
+        <div class="paso-contenido">
+          <h4>Arma el significado completo</h4>
+          <p>Combina el significado de cada parte para construir la definición.</p>
+          <div class="ejemplo-bloque">✅ Anti + corrup + ción = <strong>"El proceso de luchar contra lo que corrompe al Estado"</strong></div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-icon">📝</div>
+        <div class="tip-texto"><strong>Para el asesor/a:</strong> Pueden hacer esto en papel también — el estudiante escribe la palabra, la subraya en partes con colores diferentes (azul = prefijo, amarillo = raíz, verde = sufijo). Si prefiere no usar el computador, imprima esta sección.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 4: CREAR -->
+  <div class="tarjeta s4" id="s4">
+    <div class="tarjeta-header">
+      <div class="num">4</div>
+      <h2>✍️ Construir palabras nuevas</h2>
+      <div class="tiempo-tag">⏱ 10 min</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="intro-box">
+        <strong>Reto creativo:</strong> Vamos a construir palabras políticas uniendo piezas. No hay respuestas incorrectas mientras tengan sentido lógico.
+      </div>
+
+      <!-- RETO VISUAL: ARMADO DE PALABRAS -->
+      <div style="background: linear-gradient(135deg, #0d1b2a, #1b3a5c); border-radius:16px; padding:24px; color:white; margin-bottom:20px;">
+        <div style="font-size:13px; opacity:0.7; text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;">🧩 Armador de palabras políticas</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px; text-align:center;">
+          <div>
+            <div style="font-size:11px; opacity:0.6; margin-bottom:6px; letter-spacing:1px;">PREFIJO</div>
+            <select id="sel-prefijo" style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.3); font-family:'DM Sans',sans-serif; font-size:14px;">
+              <option value="">– ninguno –</option>
+              <option value="anti">anti-</option>
+              <option value="des">des-</option>
+              <option value="neo">neo-</option>
+              <option value="multi">multi-</option>
+              <option value="ultra">ultra-</option>
+              <option value="pro">pro-</option>
+              <option value="re">re-</option>
+              <option value="co">co-</option>
+              <option value="sub">sub-</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:11px; opacity:0.6; margin-bottom:6px; letter-spacing:1px;">RAÍZ POLÍTICA</div>
+            <select id="sel-raiz" style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.3); font-family:'DM Sans',sans-serif; font-size:14px;">
+              <option value="">– elige –</option>
+              <option value="democrát">democrát</option>
+              <option value="liberal">liberal</option>
+              <option value="estatal">estatal</option>
+              <option value="legislat">legislat</option>
+              <option value="constitucional">constitucional</option>
+              <option value="federal">federal</option>
+              <option value="gobern">gobern</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:11px; opacity:0.6; margin-bottom:6px; letter-spacing:1px;">SUFIJO</div>
+            <select id="sel-sufijo" style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.3); font-family:'DM Sans',sans-serif; font-size:14px;">
+              <option value="">– ninguno –</option>
+              <option value="ico">-ico</option>
+              <option value="ismo">-ismo</option>
+              <option value="ista">-ista</option>
+              <option value="ción">-ción</option>
+              <option value="al">-al</option>
+              <option value="idad">-idad</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="construirPalabra()" style="width:100%; padding:12px; background:var(--dorado); color:var(--azul-oscuro); border:none; border-radius:10px; font-family:'Fraunces',serif; font-size:16px; font-weight:900; cursor:pointer;">
+          ✨ Construir palabra
+        </button>
+        <div id="resultado-construccion" style="margin-top:16px; min-height:50px; text-align:center;"></div>
+      </div>
+
+      <!-- EJEMPLOS PRE-CONSTRUIDOS -->
+      <h3 style="font-family:'Fraunces',serif; margin-bottom:12px; color:var(--azul-oscuro);">Ejemplos ya construidos para analizar:</h3>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:center; gap:12px; background:#f0f4f8; border-radius:12px; padding:14px;">
+          <div style="width:10px; height:10px; background:#c0392b; border-radius:50%; flex-shrink:0;"></div>
+          <div style="flex:1">
+            <span style="font-family:'Fraunces',serif; font-weight:900; font-size:16px; color:var(--azul-oscuro);">Re</span><span style="font-family:'Fraunces',serif; font-size:16px;">-elección</span>
+          </div>
+          <div style="font-size:13px; color:#555;">Acción de <em>volver a</em> elegir a alguien para un cargo</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; background:#f0f4f8; border-radius:12px; padding:14px;">
+          <div style="width:10px; height:10px; background:#1b6ca8; border-radius:50%; flex-shrink:0;"></div>
+          <div style="flex:1">
+            <span style="font-family:'Fraunces',serif; font-weight:900; font-size:16px; color:var(--azul-oscuro);">Co</span><span style="font-family:'Fraunces',serif; font-size:16px;">-gobern-anza</span>
+          </div>
+          <div style="font-size:13px; color:#555;"><em>Gobernar juntos</em>, entre varios actores políticos</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; background:#f0f4f8; border-radius:12px; padding:14px;">
+          <div style="width:10px; height:10px; background:#27ae60; border-radius:50%; flex-shrink:0;"></div>
+          <div style="flex:1">
+            <span style="font-family:'Fraunces',serif; font-weight:900; font-size:16px; color:var(--azul-oscuro);">Trans</span><span style="font-family:'Fraunces',serif; font-size:16px;">-parencia</span>
+          </div>
+          <div style="font-size:13px; color:#555;">Cualidad de dejar pasar la información <em>a través</em>, sin ocultarla</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-icon">🌟</div>
+        <div class="tip-texto"><strong>Para el asesor/a:</strong> Invite al estudiante a inventar una palabra política que aún no exista pero tenga sentido. Por ejemplo, "multi-gobernación". Que explique qué significaría. Esto refuerza la comprensión desde la creatividad, que es una fortaleza frecuente en perfiles con autismo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 5: CIERRE -->
+  <div class="tarjeta s5" id="s5">
+    <div class="tarjeta-header">
+      <div class="num">5</div>
+      <h2>✅ Cierre y verificación</h2>
+      <div class="tiempo-tag">⏱ 10 min</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="intro-box">
+        <strong>Reto final:</strong> 4 preguntas rápidas para confirmar lo que aprendiste hoy. Haz clic en la opción que creas correcta.
+      </div>
+
+      <div class="eval-grid">
+
+        <div class="eval-card">
+          <div class="pregunta">1. ¿Qué significa el prefijo <strong>ANTI-</strong> en la palabra "anticonstitucional"?</div>
+          <div class="eval-opciones">
+            <div class="eval-opcion" onclick="responder(this, false)">A favor de la Constitución</div>
+            <div class="eval-opcion" onclick="responder(this, true)">Contrario a la Constitución ✓</div>
+            <div class="eval-opcion" onclick="responder(this, false)">Dentro de la Constitución</div>
+          </div>
+        </div>
+
+        <div class="eval-card">
+          <div class="pregunta">2. En "neoliberalismo", el prefijo <strong>NEO-</strong> indica:</div>
+          <div class="eval-opciones">
+            <div class="eval-opcion" onclick="responder(this, false)">Que es muy antiguo</div>
+            <div class="eval-opcion" onclick="responder(this, false)">Que es negativo</div>
+            <div class="eval-opcion" onclick="responder(this, true)">Que es una versión nueva ✓</div>
+          </div>
+        </div>
+
+        <div class="eval-card">
+          <div class="pregunta">3. El sufijo <strong>-ISMO</strong> en "socialismo" indica:</div>
+          <div class="eval-opciones">
+            <div class="eval-opcion" onclick="responder(this, true)">Una doctrina o movimiento ✓</div>
+            <div class="eval-opcion" onclick="responder(this, false)">Una persona</div>
+            <div class="eval-opcion" onclick="responder(this, false)">Una acción puntual</div>
+          </div>
+        </div>
+
+        <div class="eval-card">
+          <div class="pregunta">4. "Descentralización" tiene el prefijo <strong>DES-</strong> que significa:</div>
+          <div class="eval-opciones">
+            <div class="eval-opcion" onclick="responder(this, false)">Más centralizado</div>
+            <div class="eval-opcion" onclick="responder(this, true)">Quitar o invertir la acción ✓</div>
+            <div class="eval-opcion" onclick="responder(this, false)">Dos centros</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CIERRE MOTIVACIONAL -->
+      <div class="sep"></div>
+      <h3 style="font-family:'Fraunces',serif; margin-bottom:16px; color:var(--azul-oscuro);">🎯 Lo que practicaste hoy:</h3>
+
+      <div class="cierre-grid">
+        <div class="cierre-card">
+          <div class="ci-icon">🔍</div>
+          <div class="ci-titulo">Identificar</div>
+          <div class="ci-texto">Reconociste prefijos y sufijos dentro de palabras políticas complejas</div>
+        </div>
+        <div class="cierre-card">
+          <div class="ci-icon">🔬</div>
+          <div class="ci-titulo">Analizar</div>
+          <div class="ci-texto">Descompusiste palabras en partes para entender su significado</div>
+        </div>
+        <div class="cierre-card">
+          <div class="ci-icon">🧩</div>
+          <div class="ci-titulo">Construir</div>
+          <div class="ci-texto">Armaste palabras nuevas combinando piezas del lenguaje político</div>
+        </div>
+        <div class="cierre-card">
+          <div class="ci-icon">📚</div>
+          <div class="ci-titulo">Aplicar</div>
+          <div class="ci-texto">Puedes usar esta estrategia cuando leas textos académicos difíciles</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-icon">🏠</div>
+        <div class="tip-texto"><strong>Tarea sugerida para casa:</strong> Cuando leas un texto de clase y encuentres una palabra difícil, divídela en: prefijo + raíz + sufijo. Puedes hacer una lista de 3 palabras por sesión de lectura. Trae esa lista a la próxima asesoría.</div>
+      </div>
+
+      <div style="background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio)); border-radius:16px; padding:24px; text-align:center; color:white; margin-top:16px;">
+        <div style="font-size:30px; margin-bottom:10px;">🏛️</div>
+        <div style="font-family:'Fraunces',serif; font-size:20px; font-weight:900; color:var(--dorado); margin-bottom:8px;">¡Sesión completada!</div>
+        <div style="font-size:14px; opacity:0.8; max-width:400px; margin:0 auto;">Ahora tienes una herramienta para leer mejor cualquier texto de Ciencias Políticas. Las palabras difíciles son solo piezas esperando ser descubiertas.</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Navegación
+function irA(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('activo'));
+  const idx = ['s1','s2','s3','s4','s5'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('activo');
+  actualizarProgreso(idx);
+}
+
+function actualizarProgreso(idx) {
+  const pct = ((idx + 1) / 5) * 100;
+  document.getElementById('progreso').style.width = pct + '%';
+}
+
+// Scroll observer para progreso
+const secciones = ['s1','s2','s3','s4','s5'];
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = secciones.indexOf(entry.target.id);
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('activo'));
+      document.querySelectorAll('.nav-btn')[idx].classList.add('activo');
+      actualizarProgreso(idx);
+    }
+  });
+}, { threshold: 0.3 });
+secciones.forEach(id => observer.observe(document.getElementById(id)));
+
+// Analizador de palabras
+const palabras = {
+  'anticonstitucional': {
+    prefijo: 'ANTI-', raiz: 'CONSTITUCIONAL', sufijo: '',
+    sig_prefijo: 'contrario a', sig_raiz: 'relativo a la Constitución', sig_sufijo: '',
+    total: 'Que va en contra de lo establecido en la Constitución'
+  },
+  'descentralizacion': {
+    prefijo: 'DES-', raiz: 'CENTRAL', sufijo: '-IZACIÓN',
+    sig_prefijo: 'quitar / invertir', sig_raiz: 'el centro', sig_sufijo: 'proceso de convertir en',
+    total: 'Proceso de quitar el poder del centro y distribuirlo a las regiones'
+  },
+  'neoliberalismo': {
+    prefijo: 'NEO-', raiz: 'LIBERAL', sufijo: '-ISMO',
+    sig_prefijo: 'nuevo / moderno', sig_raiz: 'libre mercado', sig_sufijo: 'doctrina / movimiento',
+    total: 'Doctrina moderna que retoma los principios del liberalismo económico clásico'
+  },
+  'multilateralismo': {
+    prefijo: 'MULTI-', raiz: 'LATERAL', sufijo: '-ISMO',
+    sig_prefijo: 'muchos / varios', sig_raiz: 'lados / partes', sig_sufijo: 'sistema / práctica',
+    total: 'Sistema político en el que varios países participan y toman decisiones juntos'
+  },
+  'democratizacion': {
+    prefijo: '', raiz: 'DEMOCRÁT', sufijo: '-IZACIÓN',
+    sig_prefijo: '', sig_raiz: 'gobierno del pueblo', sig_sufijo: 'proceso de convertir en',
+    total: 'El proceso mediante el cual algo se vuelve más democrático'
+  },
+  'legislador': {
+    prefijo: '', raiz: 'LEGISL', sufijo: '-ADOR',
+    sig_prefijo: '', sig_raiz: 'ley (del latín lex)', sig_sufijo: 'quien hace / agente',
+    total: 'Persona que tiene la función de crear y aprobar leyes'
+  }
+};
+
+function analizarPalabra(key) {
+  document.querySelectorAll('.palabra-chip').forEach(c => c.classList.remove('seleccionada'));
+  event.target.classList.add('seleccionada');
+  
+  const p = palabras[key];
+  const box = document.getElementById('analisisBox');
+  box.classList.add('activo');
+
+  let html = '<div class="analisis-resultado">';
+  if (p.prefijo) {
+    html += `<div class="parte-chip parte-prefijo">
+      <div style="font-size:10px;opacity:0.7;margin-bottom:2px">Prefijo</div>
+      <div style="font-weight:900">${p.prefijo}</div>
+      <div style="font-size:11px;margin-top:2px">"${p.sig_prefijo}"</div>
+    </div>
+    <div class="mas-signo">+</div>`;
+  }
+  html += `<div class="parte-chip parte-raiz2">
+    <div style="font-size:10px;opacity:0.7;margin-bottom:2px">Raíz</div>
+    <div style="font-weight:900">${p.raiz}</div>
+    <div style="font-size:11px;margin-top:2px">"${p.sig_raiz}"</div>
+  </div>`;
+  if (p.sufijo) {
+    html += `<div class="mas-signo">+</div>
+    <div class="parte-chip parte-sufijo2">
+      <div style="font-size:10px;opacity:0.7;margin-bottom:2px">Sufijo</div>
+      <div style="font-weight:900">${p.sufijo}</div>
+      <div style="font-size:11px;margin-top:2px">"${p.sig_sufijo}"</div>
+    </div>`;
+  }
+  html += `<div class="mas-signo">➜</div>
+  <div class="parte-chip parte-significado">
+    <div style="font-size:10px;font-weight:700;margin-bottom:2px">SIGNIFICA</div>
+    <div>${p.total}</div>
+  </div>`;
+  html += '</div>';
+
+  box.innerHTML = html;
+}
+
+// Constructor de palabras
+function construirPalabra() {
+  const pre = document.getElementById('sel-prefijo').value;
+  const raiz = document.getElementById('sel-raiz').value;
+  const suf = document.getElementById('sel-sufijo').value;
+
+  if (!raiz) {
+    document.getElementById('resultado-construccion').innerHTML = '<p style="color:rgba(255,255,255,0.5)">Elige al menos una raíz política 👆</p>';
+    return;
+  }
+
+  const palabra = (pre || '') + raiz + (suf || '');
+  const partes = [];
+  if (pre) partes.push(`<span style="color:#93c5fd">${pre}-</span>`);
+  partes.push(`<span style="color:var(--dorado)">${raiz}</span>`);
+  if (suf) partes.push(`<span style="color:#86efac">-${suf}</span>`);
+
+  document.getElementById('resultado-construccion').innerHTML = `
+    <div style="font-family:'Fraunces',serif; font-size:22px; font-weight:900; margin-bottom:8px;">
+      ${partes.join('<span style="color:rgba(255,255,255,0.4)"> + </span>')}
+    </div>
+    <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:10px 16px; font-size:14px; color:rgba(255,255,255,0.8);">
+      ✅ Palabra construida: <strong style="color:white">${palabra}</strong>
+    </div>
+  `;
+}
+
+// Evaluación
+function responder(el, correcto) {
+  const contenedor = el.parentElement;
+  // Solo responde una vez
+  if (contenedor.querySelector('.correcta') || contenedor.querySelector('.incorrecta')) return;
+  
+  if (correcto) {
+    el.classList.add('correcta');
+  } else {
+    el.classList.add('incorrecta');
+    // Muestra la correcta
+    contenedor.querySelectorAll('.eval-opcion').forEach(op => {
+      if (op.textContent.includes('✓')) op.classList.add('correcta');
+    });
+  }
+}
+</script>
+</body>
+</html>
